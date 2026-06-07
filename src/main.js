@@ -1,11 +1,12 @@
-const { invoke } = window.__TAURI__.core;
+const invoke = window.__TAURI__.core.invoke;
 
 let greetInputEl;
 let greetMsgEl;
 
 async function greet() {
   // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-  greetMsgEl.textContent = await invoke("greet", { name: greetInputEl.value });
+  const response = await invoke("download_binary");
+  greetMsgEl.textContent = response;
 }
 
 window.addEventListener("DOMContentLoaded", () => {

@@ -1,6 +1,8 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod services;
+
 fn main() {
-    ytdl_desktop_lib::run()
+    ytdl_desktop_lib::run();
 }
